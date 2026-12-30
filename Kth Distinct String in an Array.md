@@ -77,42 +77,9 @@ When k becomes 0, return d.
 
 Final Output: d
 
-## 5. Java Code
 
-```java
-import java.util.HashMap;
 
-class Solution {
-    public String kthDistinct(String[] arr, int k) {
-
-        HashMap<String, Integer> map = new HashMap<>();
-
-        // First loop: Count frequency
-        for (String s : arr) {
-            if (map.containsKey(s)) {
-                map.put(s, map.get(s) + 1);
-            } else {
-                map.put(s, 1);
-            }
-        }
-
-        // Second loop: Find kth distinct string
-        for (String s : arr) {
-            if (map.get(s) == 1) {
-                k--;
-
-                if (k == 0) {
-                    return s;
-                }
-            }
-        }
-
-        return "";
-    }
-}
-```
-
-## 6. Time Complexity
+## 5. Time Complexity
 
 First loop = O(n)
 
@@ -122,7 +89,7 @@ Total = O(n) + O(n)
 
 Final Time Complexity = O(n)
 
-## 7. Space Complexity
+## 6. Space Complexity
 
 HashMap stores frequencies of strings.
 
@@ -130,7 +97,7 @@ In the worst case, all strings are different.
 
 Final Space Complexity = O(n)
 
-## 8. Concepts Used
+## 7. Concepts Used
 
 1. Array
 2. HashMap
@@ -139,7 +106,7 @@ Final Space Complexity = O(n)
 5. Conditional Statements
 6. Linear Traversal
 
-## 9. Interview Questions
+## 8. Interview Questions
 
 Q1. Why do we use HashMap?
 
@@ -161,7 +128,7 @@ Q5. Why do we return ""?
 
 Answer: When fewer than k distinct strings exist.
 
-## 10. Quick Revision
+## 9. Quick Revision
 
 - First loop → Count frequency.
 - Second loop → Find distinct strings.
